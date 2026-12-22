@@ -1,0 +1,38 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+# Large datasets and database files
+data/raw/
+data/processed/
+database/*.db
+
+# Training data
+reports/churn_training_data.csv
+
+reports/customer_segments.csv
+reports/top_customers.csv
