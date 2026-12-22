@@ -1,4 +1,6 @@
-
+import os
+import subprocess
+import sys
 import streamlit as st
 import pandas as pd
 import sqlite3
@@ -256,14 +258,25 @@ st.sidebar.markdown("""
 st.sidebar.markdown("---")
 
 
-# Load data from SQLite
 
-# Load and cache data from SQLite
+# Load data from SQLite
 
 @st.cache_data
 def load_data():
 
-    connection = sqlite3.connect("database/ecommerce.db")
+    database_path = "database/ecommerce.db"
+
+    # Create database if it does not exist
+    if not os.path.exists(database_path):
+
+        st.info("Preparing database. Please wait...")
+
+        subprocess.run(
+            [sys.executable, "database/create_database.py"],
+            check=True
+        )
+
+    connection = sqlite3.connect(database_path)
 
     data = pd.read_sql_query(
         "SELECT * FROM transactions",
@@ -276,6 +289,7 @@ def load_data():
     data["Revenue"] = data["Quantity"] * data["UnitPrice"]
 
     return data
+
 
 
 data = load_data()
