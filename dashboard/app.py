@@ -259,15 +259,31 @@ st.sidebar.markdown("---")
 
 
 
-# Load data from SQLite
 
 @st.cache_data
 def load_data():
 
     database_path = "database/ecommerce.db"
 
-    # Create database if it does not exist
-    if not os.path.exists(database_path):
+    # Check whether the transactions table exists
+    database_ready = False
+
+    if os.path.exists(database_path):
+        connection = sqlite3.connect(database_path)
+
+        cursor = connection.cursor()
+        cursor.execute("""
+            SELECT name
+            FROM sqlite_master
+            WHERE type='table'
+            AND name='transactions'
+        """)
+
+        database_ready = cursor.fetchone() is not None
+        connection.close()
+
+    # Create database if file or table is missing
+    if not database_ready:
 
         st.info("Preparing database. Please wait...")
 
@@ -276,6 +292,7 @@ def load_data():
             check=True
         )
 
+    # Load transactions
     connection = sqlite3.connect(database_path)
 
     data = pd.read_sql_query(
@@ -289,6 +306,7 @@ def load_data():
     data["Revenue"] = data["Quantity"] * data["UnitPrice"]
 
     return data
+
 
 
 
